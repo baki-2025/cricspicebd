@@ -1,22 +1,37 @@
+const axios = require('axios');
+
 const getLiveMatches = async () => {
-  return {
-    matches: [
+  try {
+    const response = await axios.get(
+      'https://cricbuzz-cricket.p.rapidapi.com/matches/v1/live',
       {
-        id: 1,
-        team1: "Bangladesh",
-        team2: "India",
-        score: "BAN 120/3 (15)",
-        status: "Live"
-      },
-      {
-        id: 2,
-        team1: "Australia",
-        team2: "England",
-        score: "AUS 250/8 (50)",
-        status: "Finished"
+        headers: {
+          'X-RapidAPI-Key': process.env.API_KEY,
+          'X-RapidAPI-Host': 'cricbuzz-cricket.p.rapidapi.com'
+        }
       }
-    ]
-  };
+    );
+
+    // Clean data for frontend
+    const matches = response.data.typeMatches?.[0]?.seriesMatches?.map(series => {
+      const match = series.seriesAdWrapper?.matches?.[0];
+      return {
+        id: match?.matchInfo?.matchId,
+        team1: match?.matchInfo?.team1?.teamName,
+        team2: match?.matchInfo?.team2?.teamName,
+        status: match?.matchInfo?.status,
+        score: match?.matchScore?.team1Score?.inngs1?.runs
+          ? `${match.matchScore.team1Score.inngs1.runs}/${match.matchScore.team1Score.inngs1.wickets}`
+          : "N/A"
+      };
+    }).filter(Boolean);
+
+    return { matches };
+
+  } catch (error) {
+    console.error(error.message);
+    return { matches: [] };
+  }
 };
 
 module.exports = { getLiveMatches };
