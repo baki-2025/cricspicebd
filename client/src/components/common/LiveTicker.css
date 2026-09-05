@@ -1,0 +1,124 @@
+.live-ticker-bar {
+  position: fixed;
+  top: 68px;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  height: 36px;
+  background: linear-gradient(90deg, rgba(0, 230, 118, 0.12) 0%, rgba(8, 16, 31, 0.95) 8%, rgba(8, 16, 31, 0.95) 92%, rgba(0, 230, 118, 0.12) 100%);
+  border-bottom: 1px solid rgba(0, 230, 118, 0.15);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.ticker-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #00e676;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  background: rgba(0, 230, 118, 0.08);
+  height: 100%;
+  border-right: 1px solid rgba(0, 230, 118, 0.15);
+}
+
+.ticker-dot {
+  width: 7px;
+  height: 7px;
+  background: #ef4444;
+  border-radius: 50%;
+  animation: blink 1s infinite;
+  flex-shrink: 0;
+}
+
+.ticker-track-wrapper {
+  flex: 1;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+.ticker-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  animation: ticker-scroll 40s linear infinite;
+  white-space: nowrap;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  font-size: 0.78rem;
+  color: rgba(240, 246, 255, 0.8);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+  font-family: 'Outfit', sans-serif;
+}
+
+.ticker-item:hover {
+  color: #00e676;
+}
+
+.ticker-teams {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticker-teams strong {
+  font-weight: 700;
+  color: #f0f6ff;
+}
+
+.ticker-score {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.9rem;
+  color: #00e676;
+  letter-spacing: 0.05em;
+}
+
+.ticker-vs {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(240, 246, 255, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ticker-live-dot {
+  width: 5px;
+  height: 5px;
+  background: #ef4444;
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+
+.ticker-divider {
+  color: rgba(255, 255, 255, 0.1);
+  font-size: 1rem;
+  margin: 0 4px;
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}

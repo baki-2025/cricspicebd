@@ -1,0 +1,56 @@
+.skeleton-match-card {
+  min-width: 260px;
+  max-width: 280px;
+  padding: 20px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-scorecard {
+  padding: 24px;
+}
+
+.skeleton-news-card {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.skeleton-news-img {
+  width: 100px;
+  height: 70px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.skeleton-news-body {
+  flex: 1;
+}
+
+.skeleton-team-card {
+  padding: 24px;
+  text-align: center;
+}
+
+.skeleton-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+}
+
+/* Skeleton element types */
+.skeleton-header { height: 20px; width: 120px; border-radius: 6px; }
+.skeleton-title { height: 24px; width: 60%; border-radius: 6px; margin-bottom: 20px; }
+.skeleton-text { height: 14px; width: 100%; border-radius: 4px; }
+.skeleton-text-sm { height: 12px; width: 60px; border-radius: 4px; }
+.skeleton-status { height: 12px; width: 80%; border-radius: 4px; }
+
+.skel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

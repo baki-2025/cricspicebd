@@ -1,0 +1,169 @@
+.stats-page { padding-top: 36px; }
+
+.stats-tab-switcher {
+  display: flex;
+  gap: 4px;
+  background: rgba(255,255,255,0.05);
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.stats-tab-btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.stats-tab-btn.active {
+  background: #00e676;
+  color: #000;
+  font-weight: 700;
+}
+
+.stats-filters {
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.filter-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.stats-chart-panel {
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.chart-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.chart-tooltip {
+  background: rgba(13,27,46,0.97);
+  border: 1px solid rgba(0,230,118,0.2);
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.ct-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.ct-value {
+  font-size: 0.75rem;
+  color: #00e676;
+}
+
+.stats-table-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Table overrides */
+.stats-row td { padding: 14px 20px; }
+.stats-row:hover td { background: rgba(0,230,118,0.03); }
+
+.podium-row td:first-child { font-size: 1.1rem; }
+
+.rank-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rank-num {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.name-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.name-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0,230,118,0.15), rgba(0,150,80,0.08));
+  border: 1px solid rgba(0,230,118,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #00e676;
+  flex-shrink: 0;
+}
+
+.name-text {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.country-cell {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.points-cell {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #00e676;
+}
+
+.rating-cell {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.progress-bar-wrap {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, #00e676, #00bcd4);
+  border-radius: 2px;
+  transition: width 0.8s ease;
+}
+
+@media (max-width: 768px) {
+  .stats-filters { flex-direction: column; gap: 16px; }
+  .filter-group { flex-wrap: wrap; }
+}

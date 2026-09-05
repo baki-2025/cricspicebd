@@ -1,0 +1,23 @@
+.carousel-container {
+  overflow-x: auto;
+  padding: 1rem 0 2rem;
+  margin: 0 -20px;
+  padding-left: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide scrollbar for carousel but keep functionality */
+.carousel-container::-webkit-scrollbar {
+  display: none;
+}
+.carousel-container {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  padding-right: 20px;
+}

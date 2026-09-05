@@ -1,0 +1,70 @@
+.commentary-container {
+  padding: 1.5rem;
+}
+
+.commentary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.commentary-item {
+  display: flex;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.commentary-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.comm-meta {
+  min-width: 60px;
+}
+
+.comm-over {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--accent-primary);
+}
+
+.comm-content {
+  flex: 1;
+}
+
+.comm-header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.comm-players {
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.comm-runs {
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  font-weight: 700;
+}
+
+.comm-runs.boundary {
+  background: var(--accent-secondary);
+  color: #fff;
+}
+
+.comm-runs.wicket {
+  background: var(--accent-danger);
+  color: #fff;
+}
+
+.comm-text {
+  color: var(--text-muted);
+  line-height: 1.5;
+}
